@@ -1,4 +1,3 @@
-use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 use gtk4 as gtk;
 use vte4::prelude::*;
