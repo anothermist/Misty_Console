@@ -1,4 +1,4 @@
-# Misty_Terminal
+# Misty_Console
 
 Linux terminal emulator written in Rust.
 

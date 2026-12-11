@@ -104,7 +104,7 @@ fn build_ui(app: &gtk::Application) {
 
     let window = gtk::ApplicationWindow::builder()
         .application(app)
-        .title("Misty_Terminal")
+        .title("Misty_Console")
         .default_width(1920)
         .default_height(1080)
         .build();
@@ -164,7 +164,7 @@ fn build_ui(app: &gtk::Application) {
 
 fn main() -> glib::ExitCode {
     let app = gtk::Application::builder()
-        .application_id("net.mistyhome.MistyTerminal")
+        .application_id("net.mistyhome.MistyConsole")
         .build();
 
     app.connect_activate(build_ui);
