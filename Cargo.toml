@@ -4,5 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-gtk4 = { version = "0.11", features = ["v4_10"] }
-vte4 = "0.10"
+portable-pty = "0.9"
+slint = { version = "~1.19.0", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "unstable-winit-030"] }
+slint-term = "=0.1.0-alpha.3"
+
+[build-dependencies]
+slint-build = "~1.19.0"

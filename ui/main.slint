@@ -1,0 +1,91 @@
+import { TerminalView } from "@slint-term/terminal.slint";
+import { Button } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "Misty Console";
+    preferred-width: 1880px;
+    preferred-height: 980px;
+
+    in-out property <int> active-tab: 0;
+    in property <[image]> terminal-bands;
+    in property <string> terminal-error;
+    in property <bool> terminal-ready;
+    in property <float> terminal-cell-w: 10;
+    in property <float> terminal-cell-h: 22;
+    in-out property <float> terminal-view-width: 1800;
+    in-out property <float> terminal-view-height: 900;
+
+    callback terminal-action(string);
+
+    VerticalLayout {
+        padding: 8px;
+        spacing: 8px;
+
+        HorizontalLayout {
+            height: 40px;
+            spacing: 8px;
+            alignment: start;
+
+            Button {
+                text: "Local";
+                width: 120px;
+                primary: true;
+            }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            background: #000000;
+            clip: true;
+
+            changed width => {
+                root.terminal-view-width = self.width / 1px;
+            }
+
+            changed height => {
+                root.terminal-view-height = self.height / 1px;
+            }
+
+            TerminalView {
+                width: parent.width;
+                height: parent.height;
+                bands: root.terminal-bands;
+                cell-width: root.terminal-cell-w * 1px;
+                line-height: root.terminal-cell-h * 1px;
+            }
+
+            Text {
+                text: root.terminal-error;
+                visible: root.terminal-error != "";
+                color: #ff5f56;
+                x: 12px;
+                y: 12px;
+            }
+        }
+
+        HorizontalLayout {
+            height: 40px;
+            spacing: 8px;
+            alignment: start;
+
+            for label[i] in [
+                "Paste", "Clear", "Ctrl+C",
+                "Ctrl+D", "Esc", "Tab"
+            ]: Button {
+                text: label;
+                width: 120px;
+                enabled: root.terminal-ready;
+
+                clicked => {
+                    root.terminal-action(
+                        i == 0 ? "paste" :
+                        i == 1 ? "clear" :
+                        i == 2 ? "interrupt" :
+                        i == 3 ? "eof" :
+                        i == 4 ? "escape" : "tab"
+                    );
+                }
+            }
+        }
+    }
+}
