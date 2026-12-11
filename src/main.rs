@@ -17,7 +17,7 @@ fn add_terminal(notebook: &gtk::Notebook) {
 
     terminal.set_colors(
         Some(&gdk::RGBA::new(0.85, 0.85, 0.85, 1.0)),
-        Some(&gdk::RGBA::new(0.05, 0.06, 0.07, 1.0)),
+        Some(&gdk::RGBA::new(0.0, 0.0, 0.0, 1.0)),
         &[],
     );
 
